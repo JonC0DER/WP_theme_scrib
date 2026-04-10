@@ -15,7 +15,7 @@ if (have_posts()) :
 
         $default_bg_url = get_template_directory_uri() . '/assets/images/tarifs-bg.jpg';
         $featured_bg    = get_the_post_thumbnail_url($post_id, 'full');
-        $tarifs_bg_url  = $featured_bg ?: $default_bg_url;
+        $tarifs_bg_url  = $featured_bg ? $featured_bg : $default_bg_url;
 
         $intro_html  = '';
         $cards       = [];
@@ -26,75 +26,70 @@ if (have_posts()) :
         $before_cards = true;
         $in_infos     = false;
 
-        $render_block_safe = static function (array $block): string {
-            return trim(render_block($block));
-        };
-
-        $block_text = static function (array $block): string {
-            return trim(wp_strip_all_tags(render_block($block)));
-        };
-
         foreach ($blocks as $block) {
-            $block_name = $block['blockName'] ?? '';
+            $block_name = isset($block['blockName']) ? $block['blockName'] : '';
 
-            if (empty($block_name)) {
+            if ($block_name === '') {
                 continue;
             }
 
-            // CTA
+            // Boutons = CTA
             if ($block_name === 'core/buttons') {
-                $cta_html = $render_block_safe($block);
+                $cta_html = trim(render_block($block));
                 continue;
             }
 
-            // Début de la zone "Infos pratiques"
+            // Titre "Infos pratiques"
             if ($block_name === 'core/heading') {
-                $heading_text = $block_text($block);
+                $heading_text = trim(wp_strip_all_tags(render_block($block)));
 
-                if (mb_strtolower($heading_text) === 'infos pratiques') {
-                    $infos_title = $heading_text;
-                    $in_infos    = true;
+                if (strtolower($heading_text) === 'infos pratiques') {
+                    $infos_title  = $heading_text;
+                    $in_infos     = true;
                     $before_cards = false;
                     continue;
                 }
             }
 
-            // Bloc cartes
+            // Colonnes = cartes
             if ($block_name === 'core/columns') {
                 $before_cards = false;
 
-                foreach (($block['innerBlocks'] ?? []) as $column_block) {
-                    if (($column_block['blockName'] ?? '') !== 'core/column') {
+                $columns = isset($block['innerBlocks']) ? $block['innerBlocks'] : [];
+
+                foreach ($columns as $column_block) {
+                    if (!isset($column_block['blockName']) || $column_block['blockName'] !== 'core/column') {
                         continue;
                     }
 
-                    $card_title    = '';
-                    $card_list_html = '';
-                    $card_extra     = '';
+                    $card_title = '';
+                    $card_list  = '';
+                    $card_extra = '';
 
-                    foreach (($column_block['innerBlocks'] ?? []) as $inner_block) {
-                        $inner_name = $inner_block['blockName'] ?? '';
+                    $inner_blocks = isset($column_block['innerBlocks']) ? $column_block['innerBlocks'] : [];
+
+                    foreach ($inner_blocks as $inner_block) {
+                        $inner_name = isset($inner_block['blockName']) ? $inner_block['blockName'] : '';
 
                         if ($inner_name === 'core/heading' && $card_title === '') {
-                            $card_title = $block_text($inner_block);
+                            $card_title = trim(wp_strip_all_tags(render_block($inner_block)));
                             continue;
                         }
 
-                        if ($inner_name === 'core/list' && $card_list_html === '') {
-                            $card_list_html = $render_block_safe($inner_block);
+                        if ($inner_name === 'core/list' && $card_list === '') {
+                            $card_list = trim(render_block($inner_block));
                             continue;
                         }
 
-                        // Fallback si jamais du texte est ajouté dans la carte
                         if (in_array($inner_name, ['core/paragraph', 'core/group'], true)) {
-                            $card_extra .= $render_block_safe($inner_block);
+                            $card_extra .= trim(render_block($inner_block));
                         }
                     }
 
-                    if ($card_title !== '' || $card_list_html !== '' || $card_extra !== '') {
+                    if ($card_title !== '' || $card_list !== '' || $card_extra !== '') {
                         $cards[] = [
                             'title' => $card_title,
-                            'list'  => $card_list_html,
+                            'list'  => $card_list,
                             'extra' => $card_extra,
                         ];
                     }
@@ -103,22 +98,23 @@ if (have_posts()) :
                 continue;
             }
 
-            // Zone intro avant les cartes
+            // Intro avant les cartes
             if ($before_cards && !$in_infos) {
-                if (in_array($block_name, ['core/paragraph', 'core/group', 'core/list'], true)) {
-                    $intro_html .= $render_block_safe($block);
-                    continue;
+                if (in_array($block_name, ['core/paragraph', 'core/group'], true)) {
+                    $intro_html .= trim(render_block($block));
                 }
+                continue;
             }
 
-            // Zone infos pratiques après le titre "Infos pratiques"
+            // Infos après le titre "Infos pratiques"
             if ($in_infos) {
                 if (in_array($block_name, ['core/list', 'core/paragraph', 'core/group'], true)) {
-                    $infos_html .= $render_block_safe($block);
+                    $infos_html .= trim(render_block($block));
                 }
             }
         }
         ?>
+
         <section class="section tarifs section-alt">
             <div
                 class="container tarifs-container"
@@ -126,7 +122,7 @@ if (have_posts()) :
             >
                 <div class="section-heading">
                     <h1><?php the_title(); ?></h1>
-                    <?php if (!empty($intro_html)) : ?>
+                    <?php if ($intro_html !== '') : ?>
                         <div class="tarifs-intro">
                             <?php echo wp_kses_post($intro_html); ?>
                         </div>
@@ -136,15 +132,15 @@ if (have_posts()) :
                     <div class="tarifs-grid">
                         <?php foreach ($cards as $card) : ?>
                             <article class="card tarifs-block">
-                                <?php if (!empty($card['title'])) : ?>
+                                <?php if ($card['title'] !== '') : ?>
                                     <h2><?php echo esc_html($card['title']); ?></h2>
                                 <?php endif; ?>
-                                <?php if (!empty($card['list'])) : ?>
+                                <?php if ($card['list'] !== '') : ?>
                                     <div class="tarifs-bullet-list">
                                         <?php echo wp_kses_post($card['list']); ?>
                                     </div>
                                 <?php endif; ?>
-                                <?php if (!empty($card['extra'])) : ?>
+                                <?php if ($card['extra'] !== '') : ?>
                                     <div class="tarifs-block-extra">
                                         <?php echo wp_kses_post($card['extra']); ?>
                                     </div>
@@ -153,19 +149,19 @@ if (have_posts()) :
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
-                <?php if (!empty($infos_title) || !empty($infos_html) || !empty($cta_html)) : ?>
+                <?php if ($infos_title !== '' || $infos_html !== '' || $cta_html !== '') : ?>
                     <div class="tarifs-bottom">
-                        <?php if (!empty($infos_title) || !empty($infos_html)) : ?>
+                        <?php if ($infos_title !== '' || $infos_html !== '') : ?>
                             <div class="tarifs-infos card">
-                                <?php if (!empty($infos_title)) : ?>
+                                <?php if ($infos_title !== '') : ?>
                                     <h2><?php echo esc_html($infos_title); ?></h2>
                                 <?php endif; ?>
-                                <?php if (!empty($infos_html)) : ?>
+                                <?php if ($infos_html !== '') : ?>
                                     <?php echo wp_kses_post($infos_html); ?>
                                 <?php endif; ?>
                             </div>
                         <?php endif; ?>
-                        <?php if (!empty($cta_html)) : ?>
+                        <?php if ($cta_html !== '') : ?>
                             <div class="tarifs-cta section-action">
                                 <?php echo wp_kses_post($cta_html); ?>
                             </div>
@@ -174,6 +170,7 @@ if (have_posts()) :
                 <?php endif; ?>
             </div>
         </section>
+
         <?php
     endwhile;
 endif;
