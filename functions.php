@@ -29,7 +29,6 @@ function lhommedeletre_render_lhde_admin_page(): void
             <li>Témoignages</li>
             <li>Services</li>
             <li>Évènements</li>
-            <li>Tarifs</li>
         </ul>
     </div>
     <?php
@@ -255,32 +254,3 @@ function lhommedeletre_register_events_cpt() {
     register_post_type('event', $args);
 }
 add_action('init', 'lhommedeletre_register_events_cpt');
-
-function lhommedeletre_register_tarifs_cpt() {
-    $labels = [
-        'name'               => 'Tarifs',
-        'singular_name'      => 'Tarif',
-        'add_new'            => 'Ajouter',
-        'add_new_item'       => 'Ajouter un tarif',
-        'edit_item'          => 'Modifier le tarif',
-        'new_item'           => 'Nouveau tarif',
-        'view_item'          => 'Voir le tarif',
-        'search_items'       => 'Rechercher un tarif',
-        'not_found'          => 'Aucun tarif trouvé',
-        'not_found_in_trash' => 'Aucun tarif dans la corbeille',
-        'menu_name'          => 'Tarifs',
-    ];
-
-    $args = [
-        'labels'       => $labels,
-        'public'       => true,
-        'show_in_menu' => 'lhde-admin',
-        'menu_icon'    => 'dashicons-money-alt',
-        'supports'     => ['title', 'editor'],
-        'has_archive'  => false,
-        'show_in_rest' => true,
-    ];
-
-    register_post_type('tarif', $args);
-}
-add_action('init', 'lhommedeletre_register_tarifs_cpt');
