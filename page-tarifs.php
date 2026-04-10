@@ -119,70 +119,61 @@ if (have_posts()) :
             }
         }
         ?>
-        <main class="page-tarifs">
-            <section class="section tarifs section-alt">
-                <div
-                    class="container tarifs-container"
-                    style="--tarifs-bg-image: url('<?php echo esc_url($tarifs_bg_url); ?>');"
-                >
-                    <div class="section-heading">
-                        <h1><?php the_title(); ?></h1>
-
-                        <?php if (!empty($intro_html)) : ?>
-                            <div class="tarifs-intro">
-                                <?php echo wp_kses_post($intro_html); ?>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-
-                    <?php if (!empty($cards)) : ?>
-                        <div class="tarifs-grid">
-                            <?php foreach ($cards as $card) : ?>
-                                <article class="card tarifs-block">
-                                    <?php if (!empty($card['title'])) : ?>
-                                        <h2><?php echo esc_html($card['title']); ?></h2>
-                                    <?php endif; ?>
-
-                                    <?php if (!empty($card['list'])) : ?>
-                                        <div class="tarifs-bullet-list">
-                                            <?php echo wp_kses_post($card['list']); ?>
-                                        </div>
-                                    <?php endif; ?>
-
-                                    <?php if (!empty($card['extra'])) : ?>
-                                        <div class="tarifs-block-extra">
-                                            <?php echo wp_kses_post($card['extra']); ?>
-                                        </div>
-                                    <?php endif; ?>
-                                </article>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
-
-                    <?php if (!empty($infos_title) || !empty($infos_html) || !empty($cta_html)) : ?>
-                        <div class="tarifs-bottom">
-                            <?php if (!empty($infos_title) || !empty($infos_html)) : ?>
-                                <div class="tarifs-infos card">
-                                    <?php if (!empty($infos_title)) : ?>
-                                        <h2><?php echo esc_html($infos_title); ?></h2>
-                                    <?php endif; ?>
-
-                                    <?php if (!empty($infos_html)) : ?>
-                                        <?php echo wp_kses_post($infos_html); ?>
-                                    <?php endif; ?>
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if (!empty($cta_html)) : ?>
-                                <div class="tarifs-cta section-action">
-                                    <?php echo wp_kses_post($cta_html); ?>
-                                </div>
-                            <?php endif; ?>
+        <section class="section tarifs section-alt">
+            <div
+                class="container tarifs-container"
+                style="--tarifs-bg-image: url('<?php echo esc_url($tarifs_bg_url); ?>');"
+            >
+                <div class="section-heading">
+                    <h1><?php the_title(); ?></h1>
+                    <?php if (!empty($intro_html)) : ?>
+                        <div class="tarifs-intro">
+                            <?php echo wp_kses_post($intro_html); ?>
                         </div>
                     <?php endif; ?>
                 </div>
-            </section>
-        </main>
+                <?php if (!empty($cards)) : ?>
+                    <div class="tarifs-grid">
+                        <?php foreach ($cards as $card) : ?>
+                            <article class="card tarifs-block">
+                                <?php if (!empty($card['title'])) : ?>
+                                    <h2><?php echo esc_html($card['title']); ?></h2>
+                                <?php endif; ?>
+                                <?php if (!empty($card['list'])) : ?>
+                                    <div class="tarifs-bullet-list">
+                                        <?php echo wp_kses_post($card['list']); ?>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if (!empty($card['extra'])) : ?>
+                                    <div class="tarifs-block-extra">
+                                        <?php echo wp_kses_post($card['extra']); ?>
+                                    </div>
+                                <?php endif; ?>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($infos_title) || !empty($infos_html) || !empty($cta_html)) : ?>
+                    <div class="tarifs-bottom">
+                        <?php if (!empty($infos_title) || !empty($infos_html)) : ?>
+                            <div class="tarifs-infos card">
+                                <?php if (!empty($infos_title)) : ?>
+                                    <h2><?php echo esc_html($infos_title); ?></h2>
+                                <?php endif; ?>
+                                <?php if (!empty($infos_html)) : ?>
+                                    <?php echo wp_kses_post($infos_html); ?>
+                                <?php endif; ?>
+                            </div>
+                        <?php endif; ?>
+                        <?php if (!empty($cta_html)) : ?>
+                            <div class="tarifs-cta section-action">
+                                <?php echo wp_kses_post($cta_html); ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </section>
         <?php
     endwhile;
 endif;
