@@ -1,0 +1,97 @@
+/*============= SERVICES =============*/
+.services-carousel {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+
+.services-carousel-track {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    transition: transform 0.35s ease;
+    will-change: transform;
+}
+
+.services-carousel-slide {
+    flex: 0 0 100%;
+    max-width: 100%;
+    display: flex;
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+}
+
+.services-carousel-slide .service-card {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+}
+
+.services .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+}
+
+.service-icon {
+    font-size: 1.7rem;
+    margin-bottom: 0.85rem;
+    line-height: 1;
+}
+
+.service-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    font-weight: 500;
+}
+
+.service-card p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+@media (min-width: 768px) {
+    .services-carousel-slide {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .services-carousel-slide {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+.services-carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.services-carousel-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.services-carousel-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

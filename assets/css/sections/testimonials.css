@@ -1,0 +1,21 @@
+
+.post-card {
+    text-align: center;
+}
+
+.stars {
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.quote-card-text {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.quote-card-author {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
