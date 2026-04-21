@@ -1,0 +1,31 @@
+:root {
+    --bg: #11131b;
+    --bg-soft: #1b2131;
+    --card: #1d2233;
+    --text: #f3eee8;
+    --muted: #cfc4b8;
+    --accent: #e07a5f;
+    --accent-dark: #c86349;
+    --border: rgba(255, 255, 255, 0.08);
+    --container: 1200px;
+    --radius: 18px;
+    --shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+
+
+    /* couleurs */
+    --color-gold: #D4AF37;
+    --color-text-light: #e5e5e5;
+
+    /* gradients */
+    --gradient-gold: linear-gradient(
+        135deg,
+        #f5d76e 0%,
+        #d4af37 40%,
+        #b8962e 60%,
+        #f5d76e 100%
+    );
+
+    /* typo */
+    --font-normal: 'Cormorant Garamond', serif;
+    --font-signature: 'Great Vibes', cursive;
+}
