@@ -1,0 +1,39 @@
+.section-alt {
+    background: linear-gradient(180deg, #1a2030 0%, #20273a 100%);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 3rem;
+}
+
+.section-heading--narrow {
+    max-width: 720px;
+}
+
+.section-heading h1,
+.section-heading h2,
+.page-header h1,
+.hero-title {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    font-weight: 500;
+}
+
+.section-heading p,
+.hero-quote,
+.entry-content p,
+.page-content p,
+.single-content p {
+    color: var(--muted);
+}
+
+.eyebrow {
+    margin-bottom: 1rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+}

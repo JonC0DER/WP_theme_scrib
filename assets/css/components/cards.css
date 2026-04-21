@@ -1,0 +1,16 @@
+.cards-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.cards-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+    background: rgba(29, 34, 51, 0.88);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}

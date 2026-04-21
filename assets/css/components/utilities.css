@@ -1,0 +1,39 @@
+
+.gold-police-normal {
+    font-family: var(--font-normal);
+    background: var(--gradient-gold);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.gold-police-signature {
+    font-family: var(--font-signature);
+    background: var(--gradient-gold);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-action {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.with-lines {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 3rem);
+  margin: 0 0 48px;
+}
+
+.with-lines::before,
+.with-lines::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 1px;
+  background: rgba(244, 228, 212, 0.35);
+}
