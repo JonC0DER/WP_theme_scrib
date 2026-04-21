@@ -1,0 +1,142 @@
+
+/*======== TARIFS ===*/
+.tarifs-intro {
+    text-align: center;
+}
+
+.tarifs-infos {
+    margin-top: 5rem;
+    justify-self: end;
+    background-color: rgba(15,15,15,0.7);
+    padding: 1rem;
+}
+
+.tarifs-container {
+    background-image: var(--tarifs-bg-image);
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: contain;
+    border-radius: 16px;
+    padding: 3rem;
+}
+
+.tarifs .container {
+    position: relative;
+    overflow: hidden;
+}
+
+.tarifs .container > * {
+    position: relative;
+    z-index: 2;
+}
+.tarifs .container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        #11131b 0%,
+        transparent 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.tarifs-preview-content {
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+    opacity: 0.85;
+}
+
+/*===tarifs block*/
+
+.tarif-cta {
+    margin-top: 3rem ;
+}
+
+.tarifs-block {
+    margin: 1.2rem 0;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.tarifs-block h2 {
+    margin-bottom: 1rem;
+}
+
+.tarifs-bullet-list {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.tarifs-bullet-list li {
+    margin-bottom: 0.8rem;
+    line-height: 1.7;
+}
+.tarifs-bullet-list li::marker {
+    color: #D4AF37;
+}
+
+.tarif-line {
+    display: inline;
+}
+
+.tarif-text {
+    color: inherit;
+}
+
+.tarif-inline-price {
+    color: inherit;
+    font-weight: 700;
+}
+
+
+/* SECTION TARIFS */
+.section.tarifs .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+/* Les éléments hors cartes prennent toute la largeur */
+.section.tarifs .section-heading,
+.section.tarifs .tarifs-intro,
+.section.tarifs .tarifs-infos,
+.section.tarifs .tarifs-cta {
+    grid-column: 1 / -1;
+}
+
+/* Cartes tarifs uniquement */
+.section.tarifs .tarifs-block {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    /*height: 100%;*/
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Petit effet propre au survol */
+.section.tarifs .tarifs-block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Titre du block */
+.section.tarifs .tarifs-block h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+}
+
+/* Liste interne */
+.section.tarifs .tarifs-bullet-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.section.tarifs .tarifs-bullet-list li + li {
+    margin-top: 12px;
+}
